@@ -63,9 +63,7 @@ jobs:
           pip install -r ../requirements-dev.txt
 
       - name: Check Python code quality with Ruff
-        run: |
-          ruff check cinema config \
-            --select E4,E7,E9,F
+        run: ruff check cinema config
 
       - name: Check Django configuration
         run: python manage.py check

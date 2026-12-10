@@ -221,3 +221,17 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ==========================================
+# Le Grand Cinema - Project-specific ignores
+# ==========================================
+
+# Django - generated static files
+/backend/staticfiles/
+
+# Additional coverage reports
+.coverage-*
+htmlcov-*/
+
+# Temporary editor backups
+*.save
