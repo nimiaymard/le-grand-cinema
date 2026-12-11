@@ -1,0 +1,47 @@
+{% if messages %}
+    <div class="messages" aria-label="Notifications">
+        {% for message in messages %}
+            <div
+                class="message message-{{ message.level_tag|default:'info' }}"
+                {% if message.level_tag == 'error' or message.level_tag == 'warning' %}
+                    role="alert"
+                {% else %}
+                    role="status"
+                {% endif %}
+            >
+                <svg
+                    class="message-icon"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    {% if message.level_tag == 'success' %}
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="m8 12 3 3 5-6"/>
+                    {% elif message.level_tag == 'error' %}
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="m9 9 6 6m0-6-6 6"/>
+                    {% elif message.level_tag == 'warning' %}
+                        <path d="M12 3 2 21h20L12 3Z"/>
+                        <path d="M12 9v5"/>
+                        <circle cx="12" cy="17" r=".5"/>
+                    {% else %}
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 11v6"/>
+                        <circle cx="12" cy="7" r=".5"/>
+                    {% endif %}
+                </svg>
+
+                <div class="message-content">
+                    {{ message }}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}

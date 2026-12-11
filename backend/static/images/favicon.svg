@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 100 100">
+
+    <rect x="2" y="2" width="96" height="96"
+          rx="20" fill="#181b23"
+          stroke="#d4af37" stroke-width="2"/>
+
+    <path d="M22 42 H78 V80 Q78 85 73 85
+             H27 Q22 85 22 80 Z"
+          fill="#e50914"/>
+
+    <path d="M22 40 L17 26 L71 10 L76 25 Z"
+          fill="#d4af37"/>
+
+    <path d="M29 23 L41 35 M48 17 L60 29"
+          stroke="#181b23" stroke-width="7"/>
+
+    <path d="M42 51 L42 75 L62 63 Z"
+          fill="#ffffff"/>
+
+</svg>

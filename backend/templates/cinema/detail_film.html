@@ -1,15 +1,111 @@
 {% extends "base.html" %}
+{% load static %}
+
 {% block title %}{{ film.titre }} - Le Grand Cinéma{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/film-detail.css' %}">
+{% endblock %}
+
 {% block content %}
-<p class="eyebrow">{{ film.genre|default:"Cinéma" }} · {{ film.duree_minutes }} minutes</p>
-<h1>{{ film.titre }}</h1><p class="muted">{{ film.description }}</p>
-<h2>Prochaines séances</h2>
-{% for seance in seances %}
-<div class="seance">
-<div><strong>{{ seance.date_debut|date:"d/m/Y à H:i" }}</strong>
-<p class="muted">{{ seance.salle.nom }} · {{ seance.prix }} €</p></div>
-<a class="btn" href="{% url 'reservation_web' seance.id %}">Choisir mes places</a>
-</div>
-{% empty %}<p class="muted">Aucune séance à venir pour ce film.</p>{% endfor %}
-<a href="/films/">← Retour aux films</a>
+    <div class="film-detail">
+        <a class="film-back-link" href="{% url 'catalogue_films' %}">
+            Tous les films
+        </a>
+
+        <section class="film-overview" aria-labelledby="film-title">
+            <div class="film-detail-poster">
+                {% if film.affiche_url %}
+                    <img
+                        src="{{ film.affiche_url }}"
+                        alt="Affiche de {{ film.titre }}"
+                        width="300"
+                        height="450"
+                    >
+                {% else %}
+                    <img
+                        src="{% static 'images/poster-placeholder.svg' %}"
+                        alt="Affiche indisponible pour {{ film.titre }}"
+                        width="300"
+                        height="450"
+                    >
+                {% endif %}
+            </div>
+
+            <div class="film-information">
+                <p class="eyebrow">À découvrir</p>
+
+                <h1 id="film-title">{{ film.titre }}</h1>
+
+                <div class="film-detail-meta">
+                    <span class="film-genre">
+                        {{ film.genre|default:"Cinéma" }}
+                    </span>
+                    <span>{{ film.duree_minutes }} minutes</span>
+                </div>
+
+                <div class="film-synopsis">
+                    <h2>Synopsis</h2>
+                    <p class="muted">
+                        {{ film.description|default:"Synopsis non disponible." }}
+                    </p>
+                </div>
+
+                {% if seances %}
+                    <a class="btn" href="#prochaines-seances">
+                        Voir les séances
+                    </a>
+                {% endif %}
+            </div>
+        </section>
+
+        <section class="film-screenings"
+                 id="prochaines-seances"
+                 aria-labelledby="screenings-title">
+
+            <header class="film-screenings-header">
+                <h2 id="screenings-title">Prochaines séances</h2>
+                <p class="muted">
+                    Choisissez votre séance et réservez vos places.
+                </p>
+            </header>
+
+            <div class="screening-list">
+                {% for seance in seances %}
+                    <article class="screening-card">
+                        <div class="screening-schedule">
+                            <time datetime="{{ seance.date_debut|date:'c' }}">
+                                <span class="screening-date">
+                                    {{ seance.date_debut|date:"l d F Y" }}
+                                </span>
+                                <strong class="screening-time">
+                                    {{ seance.date_debut|date:"H:i" }}
+                                </strong>
+                            </time>
+
+                            <p class="muted">{{ seance.salle.nom }}</p>
+                        </div>
+
+                        <div class="screening-price">
+                            <span class="muted">Par place</span>
+                            <strong>{{ seance.prix }} €</strong>
+                        </div>
+
+                        <a class="btn screening-action"
+                           href="{% url 'reservation_web' seance.id %}">
+                            Choisir mes places
+                        </a>
+                    </article>
+                {% empty %}
+                    <div class="screening-empty">
+                        <p>Aucune séance à venir pour ce film.</p>
+                        <a class="btn btn-outline"
+                           href="{% url 'liste_seances_web' %}">
+                            Consulter les autres séances
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
 {% endblock %}

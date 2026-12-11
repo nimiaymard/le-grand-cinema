@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 300 450">
+
+    <rect width="300" height="450" fill="#181b23"/>
+
+    <g transform="translate(118 175)"
+       fill="none"
+       stroke="#9ca3af"
+       stroke-width="2"
+       stroke-linejoin="round">
+
+        <rect x="9" y="9" width="46" height="46" rx="4"/>
+        <path d="M20 9 V55 M44 9 V55"/>
+        <path d="M9 21 H20 M9 32 H20 M9 43 H20"/>
+        <path d="M44 21 H55 M44 32 H55 M44 43 H55"/>
+        <path d="M28 24 L39 32 L28 40 Z"/>
+    </g>
+
+    <text x="150"
+          y="260"
+          text-anchor="middle"
+          font-family="Arial, sans-serif"
+          font-size="12"
+          fill="#9ca3af">
+        Affiche indisponible
+    </text>
+</svg>

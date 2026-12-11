@@ -1,0 +1,136 @@
+.catalogue-header {
+    margin-bottom: 32px;
+}
+
+.catalogue-header h1 {
+    margin-bottom: 12px;
+}
+
+.catalogue-header p {
+    margin: 0;
+}
+
+.catalogue-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px 24px;
+}
+
+.film-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.film-poster {
+    display: block;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+}
+
+.film-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform var(--transition-normal);
+}
+
+@media (hover: hover) {
+    .film-poster:hover img {
+        transform: scale(1.025);
+    }
+}
+
+.film-card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding-top: 16px;
+}
+
+.film-title {
+    margin: 0 0 8px;
+    font-size: var(--font-lg);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.film-title a:hover {
+    color: var(--color-accent);
+}
+
+.film-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin: 0 0 20px;
+    color: var(--color-text-muted);
+    font-size: var(--font-sm);
+}
+
+.film-meta span + span {
+    padding-left: 12px;
+    border-left: 1px solid var(--color-border);
+}
+
+.film-action {
+    width: 100%;
+    margin-top: auto;
+    font-size: var(--font-sm);
+}
+
+.catalogue-empty {
+    grid-column: 1 / -1;
+    padding-block: 32px;
+}
+
+@media (max-width: 960px) {
+    .catalogue-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .catalogue-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 16px;
+    }
+
+    .film-title {
+        font-size: var(--font-base);
+    }
+
+    .film-card-content {
+        padding-top: 12px;
+    }
+
+    .film-meta {
+        font-size: var(--font-xs);
+        margin-bottom: 16px;
+    }
+
+    .film-action {
+        padding-inline: 8px;
+    }
+}
+
+@media (max-width: 360px) {
+    .catalogue-grid {
+        column-gap: 12px;
+    }
+
+    .film-meta {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .film-meta span + span {
+        padding-left: 0;
+        border-left: 0;
+    }
+}
